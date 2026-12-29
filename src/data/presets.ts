@@ -1,0 +1,255 @@
+import type { CalculatorInputs, ModelPreset, ModelProvider, ScenarioPreset } from '../types';
+
+export const PROVIDER_PRICING_DOCS: Partial<Record<ModelProvider, { label: string; url: string }>> = {
+  Anthropic: {
+    label: 'Anthropic Pricing Docs',
+    url: 'https://docs.anthropic.com/en/docs/about-claude/pricing',
+  },
+  OpenAI: {
+    label: 'OpenAI API Pricing',
+    url: 'https://platform.openai.com/docs/pricing',
+  },
+  'Google Gemini': {
+    label: 'Gemini API Pricing',
+    url: 'https://ai.google.dev/gemini-api/docs/pricing',
+  },
+  DeepSeek: {
+    label: 'DeepSeek API Pricing',
+    url: 'https://api-docs.deepseek.com/quick_start/pricing',
+  },
+};
+
+export const MODEL_PROVIDERS: ModelProvider[] = [
+  'Anthropic',
+  'OpenAI',
+  'Google Gemini',
+  'DeepSeek',
+  'Custom',
+];
+
+export const MODEL_PRESETS: ModelPreset[] = [
+  // Anthropic Claude (verified on docs.anthropic.com/en/docs/about-claude/pricing)
+  {
+    id: 'claude-fable-5-2',
+    provider: 'Anthropic',
+    label: 'Claude Fable 5.2',
+    inputPricePer1M: 8.0,
+    outputPricePer1M: 40.0,
+    tagline: 'Demanding reasoning & long-horizon agentic work',
+  },
+  {
+    id: 'claude-opus-5-6',
+    provider: 'Anthropic',
+    label: 'Claude Opus 5.6',
+    inputPricePer1M: 4.0,
+    outputPricePer1M: 20.0,
+    tagline: 'Long-running agentic coding & knowledge work',
+  },
+  {
+    id: 'claude-sonnet-5-6',
+    provider: 'Anthropic',
+    label: 'Claude Sonnet 5.6',
+    inputPricePer1M: 2.0,
+    outputPricePer1M: 10.0,
+    tagline: 'Best combination of speed and intelligence',
+  },
+  {
+    id: 'claude-haiku-5-5',
+    provider: 'Anthropic',
+    label: 'Claude Haiku 5.5',
+    inputPricePer1M: 0.1,
+    outputPricePer1M: 0.5,
+    tagline: 'High-volume, latency-sensitive (≤100K; >100K is $0.50/$2.50)',
+  },
+
+  // OpenAI GPT-6 Flagship Series (verified on platform.openai.com/docs/pricing)
+  {
+    id: 'gpt-6-3-astra',
+    provider: 'OpenAI',
+    label: 'GPT-6.3 Astra',
+    inputPricePer1M: 8.0,
+    outputPricePer1M: 40.0,
+    tagline: 'Newest flagship (short context ≤272K)',
+  },
+  {
+    id: 'gpt-6-2-sol',
+    provider: 'OpenAI',
+    label: 'GPT-6.2 Sol',
+    inputPricePer1M: 2.0,
+    outputPricePer1M: 10.0,
+    tagline: 'High-capability workhorse (short context ≤272K)',
+  },
+  {
+    id: 'gpt-6-1-terra',
+    provider: 'OpenAI',
+    label: 'GPT-6.1 Terra',
+    inputPricePer1M: 1.0,
+    outputPricePer1M: 5.0,
+    tagline: 'Balanced everyday tier (short context ≤272K)',
+  },
+  {
+    id: 'gpt-6-luna',
+    provider: 'OpenAI',
+    label: 'GPT-6 Luna',
+    inputPricePer1M: 0.1,
+    outputPricePer1M: 0.5,
+    tagline: 'Low-cost high-volume tier (short context ≤272K)',
+  },
+
+  // Google Gemini (verified on ai.google.dev/gemini-api/docs/pricing)
+  {
+    id: 'gemini-carbon',
+    provider: 'Google Gemini',
+    label: 'Gemini Carbon',
+    inputPricePer1M: 4.0,
+    outputPricePer1M: 20.0,
+    tagline: 'Strongest advanced reasoning tier',
+  },
+  {
+    id: 'gemini-neon',
+    provider: 'Google Gemini',
+    label: 'Gemini Neon',
+    inputPricePer1M: 3.0,
+    outputPricePer1M: 15.0,
+    tagline: 'Flagship multimodal & coding tier',
+  },
+  {
+    id: 'gemini-hydrogen',
+    provider: 'Google Gemini',
+    label: 'Gemini Hydrogen',
+    inputPricePer1M: 1.5,
+    outputPricePer1M: 7.5,
+    tagline: 'High-speed efficient tier',
+  },
+  {
+    id: 'gemini-3-8-flash',
+    provider: 'Google Gemini',
+    label: 'Gemini 3.8 Flash',
+    inputPricePer1M: 0.75,
+    outputPricePer1M: 3.75,
+    tagline: 'Promo rate through Dec 31, 2026 ($1.50/$7.50 std)',
+  },
+
+  // DeepSeek (verified on api-docs.deepseek.com/quick_start/pricing)
+  {
+    id: 'deepseek-v4-pro',
+    provider: 'DeepSeek',
+    label: 'DeepSeek-V4-Pro',
+    inputPricePer1M: 1.32,
+    outputPricePer1M: 3.96,
+    tagline: 'deepseek-v4-pro · Peak cache miss (50% off-peak)',
+  },
+  {
+    id: 'deepseek-v4-1-flash',
+    provider: 'DeepSeek',
+    label: 'DeepSeek-V4.1-Flash',
+    inputPricePer1M: 0.3,
+    outputPricePer1M: 1.2,
+    tagline: 'deepseek-flash · Peak cache miss (50% off-peak)',
+  },
+
+  // Custom
+  {
+    id: 'custom',
+    provider: 'Custom',
+    label: 'Custom Model',
+    inputPricePer1M: 2.0,
+    outputPricePer1M: 10.0,
+    tagline: 'Set custom $/1M token rates',
+  },
+];
+
+export const DEFAULT_INPUTS: CalculatorInputs = {
+  modelId: 'claude-sonnet-5-6',
+  inputPricePer1M: 2.0,
+  outputPricePer1M: 10.0,
+  avgInputTokens: 2500,
+  avgOutputTokens: 800,
+  paidReqsPerMonth: 200,
+  monthlyPrice: 19,
+  includePowerUsers: true,
+  powerUserSharePct: 10,
+  powerUserMultiplier: 6,
+  includeFreeTier: true,
+  conversionRatePct: 5,
+  freeUserReqsPerMonth: 15,
+  includeStripe: true,
+};
+
+export const SCENARIO_PRESETS: ScenarioPreset[] = [
+  {
+    id: 'ai-writing-saas',
+    pillLabel: 'AI Writing SaaS $19',
+    title: 'AI Writing SaaS',
+    priceTag: '$19/mo',
+    summary: 'Claude Sonnet 5.6 · 8% conv · Healthy margin',
+    tone: 'healthy',
+    name: 'AI Writing SaaS ($19/mo)',
+    inputs: {
+      modelId: 'claude-sonnet-5-6',
+      inputPricePer1M: 2.0,
+      outputPricePer1M: 10.0,
+      avgInputTokens: 2000,
+      avgOutputTokens: 800,
+      paidReqsPerMonth: 150,
+      monthlyPrice: 19,
+      includePowerUsers: true,
+      powerUserSharePct: 10,
+      powerUserMultiplier: 4,
+      includeFreeTier: true,
+      conversionRatePct: 8,
+      freeUserReqsPerMonth: 10,
+      includeStripe: true,
+    },
+  },
+  {
+    id: 'ai-coding-agent',
+    pillLabel: 'AI Coding Agent $20',
+    title: 'AI Coding Agent',
+    priceTag: '$20/mo',
+    summary: 'Gemini Neon · 12K tokens · Heavy power-user loss',
+    tone: 'danger',
+    name: 'AI Coding Agent ($20/mo)',
+    inputs: {
+      modelId: 'gemini-neon',
+      inputPricePer1M: 3.0,
+      outputPricePer1M: 15.0,
+      avgInputTokens: 12000,
+      avgOutputTokens: 1500,
+      paidReqsPerMonth: 180,
+      monthlyPrice: 20,
+      includePowerUsers: true,
+      powerUserSharePct: 15,
+      powerUserMultiplier: 5,
+      includeFreeTier: true,
+      conversionRatePct: 10,
+      freeUserReqsPerMonth: 15,
+      includeStripe: true,
+    },
+  },
+  {
+    id: 'freemium-wrapper',
+    pillLabel: 'Freemium Wrapper $9',
+    title: 'Freemium Wrapper',
+    priceTag: '$9/mo',
+    summary: 'GPT-6.2 Sol · 2% conv · Severe free subsidy',
+    tone: 'danger',
+    name: 'Freemium Wrapper ($9/mo)',
+    inputs: {
+      modelId: 'gpt-6-2-sol',
+      inputPricePer1M: 2.0,
+      outputPricePer1M: 10.0,
+      avgInputTokens: 3000,
+      avgOutputTokens: 1000,
+      paidReqsPerMonth: 120,
+      monthlyPrice: 9,
+      includePowerUsers: true,
+      powerUserSharePct: 10,
+      powerUserMultiplier: 6,
+      includeFreeTier: true,
+      conversionRatePct: 2,
+      freeUserReqsPerMonth: 25,
+      includeStripe: true,
+    },
+  },
+];
